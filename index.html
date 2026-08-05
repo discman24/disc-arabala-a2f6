@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arabala at AIFE 2026 — HQ intelligence for education operators</title>
+<meta name="description" content="Arabala is a governed AI intelligence platform for education centre operators — turning operational data into early warnings, retention levers, and teacher insights. Meet us at AIFE 2026, NIE NTU, 16–18 Nov.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A1628;
+    --navy-2:#0F1E36;
+    --navy-3:#152945;
+    --gold:#C9A84C;
+    --gold-2:#E0BE5F;
+    --gold-soft:rgba(201,168,76,.10);
+    --text:#EDF1F6;
+    --muted:#93A2B8;
+    --line:rgba(255,255,255,.09);
+    --grid:rgba(201,168,76,.06);
+    --danger:#F87171;
+    --ok:#5EEAD4;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    background:var(--navy);color:var(--text);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold);text-decoration:none}
+  a:hover{color:var(--gold-2)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Nav */
+  header.nav{
+    position:sticky;top:0;z-index:30;
+    background:rgba(10,22,40,.78);
+    backdrop-filter:saturate(150%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;letter-spacing:.02em}
+  .brand-mark{
+    width:30px;height:30px;border-radius:6px;
+    background:linear-gradient(135deg,var(--gold),#9E812F);
+    display:grid;place-items:center;font-family:'Inter',sans-serif;font-weight:800;color:#0A1628;font-size:14px;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);
+  }
+  .brand-name{font-size:17px;letter-spacing:.06em}
+  .badge-partner{
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--gold);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+    padding:6px 12px;border:1px solid rgba(201,168,76,.3);border-radius:6px;
+    background:var(--gold-soft);
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 20px;border-radius:8px;
+    font-weight:600;font-size:14px;letter-spacing:.01em;
+    border:1px solid transparent;cursor:pointer;
+    transition:transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+    font-family:inherit;
+  }
+  .btn-gold{
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#0A1628;
+    box-shadow:0 10px 24px -10px rgba(201,168,76,.5), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .btn-gold:hover{transform:translateY(-1px);color:#0A1628}
+  .btn-outline{background:transparent;color:#fff;border-color:var(--line)}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:110px 0 130px;
+    background:
+      radial-gradient(1100px 500px at 85% 10%, rgba(201,168,76,.14), transparent 60%),
+      radial-gradient(800px 500px at 5% 100%, rgba(21,41,69,.9), transparent 65%),
+      linear-gradient(180deg,var(--navy) 0%, var(--navy-2) 100%);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse at 55% 40%, black 15%, transparent 70%);
+    -webkit-mask-image:radial-gradient(ellipse at 55% 40%, black 15%, transparent 70%);
+  }
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+    padding:7px 14px;border:1px solid rgba(201,168,76,.3);border-radius:6px;
+    background:var(--gold-soft);margin-bottom:26px;
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;background:var(--gold);border-radius:50%;box-shadow:0 0 10px var(--gold)}
+  h1{
+    font-size:clamp(40px,5.4vw,64px);
+    line-height:1.05;letter-spacing:-.028em;font-weight:800;
+    margin:0 0 22px;color:#fff;
+  }
+  h1 .g{color:var(--gold)}
+  .lede{font-size:18px;color:var(--muted);max-width:560px;margin:0 0 32px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-meta{
+    margin-top:32px;padding-top:24px;border-top:1px solid var(--line);
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+  }
+  .hero-meta .cell{}
+  .hero-meta .k{color:var(--muted);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:4px}
+  .hero-meta .v{color:#fff;font-size:15px;font-weight:600}
+
+  /* Terminal / dashboard mock */
+  .term{
+    background:#050D18;border:1px solid #14263C;border-radius:14px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 8px 24px -12px rgba(201,168,76,.15);
+    overflow:hidden;
+  }
+  .term-bar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 16px;border-bottom:1px solid #14263C;background:#0A1628;
+    font-size:12px;color:#93A2B8;
+  }
+  .term-bar .live{display:inline-flex;align-items:center;gap:6px;color:var(--ok);font-weight:600}
+  .term-bar .live::before{content:"";width:7px;height:7px;background:var(--ok);border-radius:50%;box-shadow:0 0 8px var(--ok);animation:blink 1.6s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.35}}
+  .term-body{padding:20px}
+  .term-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .term-title h4{margin:0;font-size:13px;color:#fff;font-weight:600;letter-spacing:.02em}
+  .term-title span{color:var(--muted);font-size:11px;letter-spacing:.06em}
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .kpi .cell{background:#0A1628;border:1px solid #14263C;border-radius:8px;padding:12px}
+  .kpi .k{font-size:10px;color:#7B8DA6;letter-spacing:.14em;text-transform:uppercase}
+  .kpi .v{font-size:20px;font-weight:800;letter-spacing:-.01em;margin-top:4px;color:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .kpi .d{font-size:11px;margin-top:2px;color:var(--ok)}
+  .kpi .d.bad{color:var(--danger)}
+  .rows{border-top:1px dashed #14263C;padding-top:12px}
+  .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:13px;border-top:1px dashed #14263C;color:#C9D3E0}
+  .row:first-child{border-top:0;color:#7B8DA6;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+  .pill{display:inline-block;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.02em}
+  .pill.hot{background:rgba(248,113,113,.14);color:var(--danger)}
+  .pill.warn{background:rgba(251,191,36,.14);color:#FBBF24}
+  .pill.ok{background:rgba(94,234,212,.12);color:var(--ok)}
+
+  /* Sections */
+  section{padding:110px 0;position:relative}
+  section.alt{background:linear-gradient(180deg,var(--navy-2),var(--navy))}
+  .section-head{text-align:center;max-width:720px;margin:0 auto 60px}
+  .kicker{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin-bottom:14px}
+  h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.022em;font-weight:700;margin:0 0 14px;color:#fff;line-height:1.15}
+  .section-head p{color:var(--muted);margin:0;font-size:17px}
+
+  /* Gap section — split */
+  .gap-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  .gap-copy p{color:var(--muted);font-size:16.5px;margin:0 0 14px}
+  .gap-copy p strong{color:#fff;font-weight:600}
+  .gap-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+  .gap-stat{
+    background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+    border:1px solid var(--line);border-radius:12px;padding:18px;
+  }
+  .gap-stat .n{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:28px;font-weight:800;color:var(--gold);letter-spacing:-.02em}
+  .gap-stat .l{color:var(--muted);font-size:13px;margin-top:4px}
+
+  /* Pillars */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:pillar}
+  .pillar{
+    background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+    border:1px solid var(--line);border-radius:16px;padding:32px;
+    transition:transform .2s ease, border-color .2s ease;
+    position:relative;
+  }
+  .pillar:hover{transform:translateY(-4px);border-color:rgba(201,168,76,.35)}
+  .pillar .n{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    color:var(--gold);font-size:12px;letter-spacing:.2em;margin-bottom:14px;font-weight:600;
+  }
+  .pillar .icon{
+    width:44px;height:44px;border-radius:11px;background:var(--gold-soft);color:var(--gold);
+    display:grid;place-items:center;margin-bottom:20px;border:1px solid rgba(201,168,76,.28);
+  }
+  .pillar h3{margin:0 0 10px;font-size:19px;color:#fff;letter-spacing:-.01em;font-weight:600}
+  .pillar p{margin:0 0 16px;color:var(--muted);font-size:15px}
+  .pillar ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line);padding-top:14px}
+  .pillar li{font-size:13px;color:#C9D3E0;padding:6px 0;display:flex;gap:10px}
+  .pillar li::before{content:"◆";color:var(--gold);flex-shrink:0}
+
+  /* Singapore section */
+  .sg{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .sg h2{margin-bottom:16px}
+  .sg p{color:var(--muted);font-size:16.5px;margin:0 0 14px}
+  .checks{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+  .checks li{display:flex;gap:12px;align-items:flex-start;color:#EDF1F6;font-size:15px}
+  .checks li .c{
+    flex-shrink:0;width:22px;height:22px;border-radius:6px;
+    background:var(--gold-soft);color:var(--gold);border:1px solid rgba(201,168,76,.3);
+    display:grid;place-items:center;margin-top:1px;
+  }
+  .checks li strong{color:#fff;font-weight:600}
+  .compliance-card{
+    background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+    border:1px solid var(--line);border-radius:16px;padding:32px;
+  }
+  .compliance-card h4{margin:0 0 16px;color:#fff;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+  .comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .comp-item{
+    background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;
+    padding:14px;text-align:center;
+  }
+  .comp-item .b{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.06em}
+  .comp-item .s{color:var(--muted);font-size:11px;margin-top:4px;letter-spacing:.04em}
+
+  /* Conference CTA */
+  .conf{
+    padding:100px 0;position:relative;overflow:hidden;
+    background:
+      radial-gradient(700px 300px at 20% 0%, rgba(201,168,76,.18), transparent 60%),
+      linear-gradient(180deg,var(--navy-3),var(--navy) 100%);
+    border-top:1px solid var(--line);
+  }
+  .conf-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .conf .kicker{margin-bottom:16px}
+  .conf .event-card{
+    background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+    border:1px solid rgba(201,168,76,.25);border-radius:14px;padding:24px;margin-top:24px;
+    display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;
+  }
+  .conf .event-card .datebox{
+    background:var(--gold-soft);border:1px solid rgba(201,168,76,.3);border-radius:10px;
+    padding:10px 16px;text-align:center;color:var(--gold);
+  }
+  .conf .event-card .datebox .m{font-size:11px;letter-spacing:.2em;font-weight:700;text-transform:uppercase}
+  .conf .event-card .datebox .d{font-size:22px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#fff}
+  .conf .event-card .info h4{margin:0 0 4px;color:#fff;font-size:16px;font-weight:600}
+  .conf .event-card .info p{margin:0;color:var(--muted);font-size:13.5px}
+
+  form.book{
+    background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+    border:1px solid var(--line);border-radius:16px;padding:32px;
+  }
+  form.book h3{margin:0 0 6px;color:#fff;font-size:20px;letter-spacing:-.01em}
+  form.book .sub{margin:0 0 24px;color:var(--muted);font-size:14px}
+  .field{margin-bottom:14px}
+  .field label{
+    display:block;color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    margin-bottom:6px;font-weight:600;
+  }
+  .field input, .field select{
+    width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);
+    color:#fff;padding:12px 14px;border-radius:8px;font-size:15px;font-family:inherit;outline:none;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .field input::placeholder{color:#5C6B82}
+  .field input:focus, .field select:focus{border-color:var(--gold);background:rgba(255,255,255,.06)}
+  form.book .submit{width:100%;justify-content:center;padding:14px 22px;font-size:15px}
+  form.book .privacy{margin-top:12px;color:var(--muted);font-size:12px;text-align:center}
+
+  /* Footer */
+  footer{padding:44px 0 52px;border-top:1px solid var(--line);background:var(--navy)}
+  .foot{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center}
+  .foot .word{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700;letter-spacing:.06em}
+  .foot .co{color:var(--muted);font-size:13px;text-align:center}
+  .foot .co strong{color:#fff;font-weight:600}
+  .foot .links{display:flex;justify-content:flex-end;gap:22px;color:var(--muted);font-size:14px}
+  .foot .links a{color:var(--muted)}
+  .foot .links a:hover{color:var(--gold)}
+  .foot .copy{color:var(--muted);font-size:12px;grid-column:1/-1;text-align:center;padding-top:20px;border-top:1px solid var(--line);margin-top:12px}
+
+  @media (max-width:900px){
+    .hero{padding:70px 0 80px}
+    .hero-grid,.gap-grid,.sg,.conf-grid{grid-template-columns:1fr;gap:36px}
+    section{padding:72px 0}
+    .pillars{grid-template-columns:1fr;gap:16px}
+    .kpi{grid-template-columns:1fr 1fr}
+    .foot{grid-template-columns:1fr}
+    .foot .links{justify-content:flex-start}
+    .nav .badge-partner{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-name">ARABALA</span>
+    </a>
+    <span class="badge-partner">Industry Partner · AIFE 2026</span>
+    <a class="btn btn-gold" href="#book">See a live demo</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">AIFE 2026 · 16–18 Nov · NIE NTU</span>
+          <h1>HQ intelligence for the owner who <span class="g">can't know every student.</span></h1>
+          <p class="lede">Arabala turns your operational data into early warnings, retention levers, and teacher insights — across every branch, in real time. Governed AI, built for education operators.</p>
+          <div class="cta-row">
+            <a class="btn btn-gold" href="#book">See a live demo</a>
+            <a class="btn btn-outline" href="#pillars">What Arabala does</a>
+          </div>
+          <div class="hero-meta">
+            <div class="cell"><div class="k">Deployment</div><div class="v">Singapore-native</div></div>
+            <div class="cell"><div class="k">Compliance</div><div class="v">PDPA · Data residency</div></div>
+            <div class="cell"><div class="k">Integrates</div><div class="v">Your LMS & CRM</div></div>
+          </div>
+        </div>
+
+        <div class="term" aria-label="Sample Arabala operator dashboard">
+          <div class="term-bar">
+            <span>ARABALA · Group HQ · 12 branches</span>
+            <span class="live">LIVE</span>
+          </div>
+          <div class="term-body">
+            <div class="term-title"><h4>This week's watch list</h4><span class="mono">wk 41 · 2026</span></div>
+            <div class="kpi">
+              <div class="cell"><div class="k">Active students</div><div class="v">2,481</div><div class="d">+34 wk</div></div>
+              <div class="cell"><div class="k">At-risk (6-wk)</div><div class="v">97</div><div class="d bad">▲ 12</div></div>
+              <div class="cell"><div class="k">Revenue at risk</div><div class="v">$186K</div><div class="d bad">▲ 4.2%</div></div>
+            </div>
+            <div class="rows">
+              <div class="row"><span>Signal</span><span>Branch · Level</span></div>
+              <div class="row"><span>Rachel L. · attendance ↓ 38%</span><span><span class="pill hot">Bukit Timah · Sec 3</span></span></div>
+              <div class="row"><span>Marcus T. · 3 tests slipping</span><span><span class="pill warn">Tampines · JC1</span></span></div>
+              <div class="row"><span>Class 4B · NPS dropped to 6</span><span><span class="pill warn">Jurong · P6</span></span></div>
+              <div class="row"><span>Teacher Effectiveness ▲</span><span><span class="pill ok">Novena · Chem</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE GAP -->
+  <section class="alt reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">The gap</div>
+        <h2>Your data tells you what happened. Not what's about to.</h2>
+        <p>By the time the numbers land in the monthly report, the decision has already been made — by the parent, the student, or the teacher.</p>
+      </div>
+      <div class="gap-grid">
+        <div class="gap-copy">
+          <p>You run 5, 10, 20 branches. You can't sit in every class. You can't read every parent WhatsApp. You can't watch every teacher.</p>
+          <p><strong>Students leave before you know why.</strong> The withdrawal form arrives after four missed attendances, a slipping mock, and a WhatsApp thread you never saw.</p>
+          <p><strong>Teachers underperform before you see it.</strong> By the time the branch manager escalates, three cohorts have already voted with their feet.</p>
+          <p>Your current stack — Google Sheets, a CRM, an LMS, a WhatsApp folder — tells you what happened last quarter. Arabala tells you what's about to happen next month.</p>
+        </div>
+        <div>
+          <div class="gap-stats">
+            <div class="gap-stat"><div class="n">4–6</div><div class="l">Weeks before withdrawal Arabala flags at-risk students</div></div>
+            <div class="gap-stat"><div class="n">62%</div><div class="l">Of withdrawals show detectable early signals in operational data</div></div>
+            <div class="gap-stat"><div class="n">$1.4K</div><div class="l">Average LTV of a retained student in Singapore tuition networks</div></div>
+            <div class="gap-stat"><div class="n">30d</div><div class="l">To deploy on top of your existing LMS and CRM</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="reveal" id="pillars">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">What Arabala does</div>
+        <h2>Three pillars. One HQ layer.</h2>
+        <p>Not a chatbot. Not a CRM. A governed intelligence layer that sits above your existing systems and turns raw operational data into decisions you can make in a Monday morning huddle.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="n">PILLAR 01</div>
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 6 1-4.5 4.5 1 6.5-5.5-3-5.5 3 1-6.5L3 9l6-1z"/></svg></div>
+          <h3>At-Risk Foresight</h3>
+          <p>Flag students likely to withdraw 4–6 weeks before they do — ranked by revenue at risk, with the exact signal chain that triggered the flag.</p>
+          <ul>
+            <li>Attendance, assessment, and sentiment fused</li>
+            <li>Branch-manager action queue, not a dashboard</li>
+            <li>Auditable — every flag explains itself</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <div class="n">PILLAR 02</div>
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 4 5-6"/></svg></div>
+          <h3>Teacher Effectiveness Index</h3>
+          <p>Composite scoring across retention, student progress, and parent feedback — normalised by cohort, level, and subject so the comparison is fair.</p>
+          <ul>
+            <li>Rewards teachers who move the bottom quartile</li>
+            <li>Surfaces coaching needs, not just rankings</li>
+            <li>Board-ready quarterly review pack</li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <div class="n">PILLAR 03</div>
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+          <h3>Withdrawal Intelligence</h3>
+          <p>Understand exactly why students leave — by branch, level, subject, and teacher — with root-cause clusters you can actually act on.</p>
+          <ul>
+            <li>Structured exit reasons, not free-text mush</li>
+            <li>Branch-vs-branch benchmarking</li>
+            <li>Feeds directly into retention playbooks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SINGAPORE -->
+  <section class="alt reveal">
+    <div class="wrap">
+      <div class="sg">
+        <div>
+          <div class="kicker">Built for Singapore</div>
+          <h2>Governed AI, locally deployed.</h2>
+          <p>Arabala is Singapore-native — engineered around PDPA, data residency requirements, and the operational reality of Singapore tuition networks. Not an imported US SaaS retrofitted for the region.</p>
+          <ul class="checks">
+            <li><span class="c">✓</span><span><strong>Data residency compliant.</strong> Student data stays in-region on Singapore-hosted infrastructure.</span></li>
+            <li><span class="c">✓</span><span><strong>Works with your existing stack.</strong> Native connectors for common LMS and CRM systems — no rip-and-replace.</span></li>
+            <li><span class="c">✓</span><span><strong>PSG-eligible deployment.</strong> Structured for Productivity Solutions Grant applications where eligible.</span></li>
+            <li><span class="c">✓</span><span><strong>Auditable and governed.</strong> Every AI decision is logged, explainable, and reviewable by your operations team.</span></li>
+          </ul>
+        </div>
+        <div class="compliance-card">
+          <h4>Deployment posture</h4>
+          <div class="comp-grid">
+            <div class="comp-item"><div class="b">PDPA</div><div class="s">Aligned</div></div>
+            <div class="comp-item"><div class="b">SG-hosted</div><div class="s">Data residency</div></div>
+            <div class="comp-item"><div class="b">PSG</div><div class="s">Eligible pathway</div></div>
+            <div class="comp-item"><div class="b">SOC 2</div><div class="s">Controls in place</div></div>
+            <div class="comp-item"><div class="b">Audit log</div><div class="s">Every decision</div></div>
+            <div class="comp-item"><div class="b">SSO / SAML</div><div class="s">Enterprise ready</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFERENCE CTA -->
+  <section class="conf" id="book">
+    <div class="wrap">
+      <div class="conf-grid">
+        <div>
+          <div class="kicker">Meet us at AIFE 2026</div>
+          <h2>Book a 20-minute demo slot.</h2>
+          <p style="color:var(--muted);font-size:16.5px;margin:0 0 8px">We're running back-to-back live demos across the three days at NIE NTU. Bring one anonymised branch export and we'll show you Arabala running on your data — inside twenty minutes.</p>
+          <div class="event-card">
+            <div class="datebox">
+              <div class="m">Nov</div>
+              <div class="d">16–18</div>
+            </div>
+            <div class="info">
+              <h4>AIFE 2026 — AI for Education Conference</h4>
+              <p>NIE NTU · Singapore · Arabala booth + partner demo sessions</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="book" onsubmit="event.preventDefault();var b=this.querySelector('.submit');b.textContent='Slot requested ✓';setTimeout(function(){alert('Demo — booking form wired on launch.')},50)">
+          <h3>Reserve your slot</h3>
+          <p class="sub">A member of the Arabala team will confirm within one business day.</p>
+          <div class="field">
+            <label>Your name</label>
+            <input type="text" required placeholder="e.g. Jasmine Tan">
+          </div>
+          <div class="field">
+            <label>Centre / group name</label>
+            <input type="text" required placeholder="e.g. Insight Learning Group">
+          </div>
+          <div class="field">
+            <label>Work email</label>
+            <input type="email" required placeholder="you@yourcentre.com.sg">
+          </div>
+          <div class="field">
+            <label>Preferred slot</label>
+            <select required>
+              <option value="">Select a slot…</option>
+              <option>Mon 16 Nov — Morning (09:30–12:30)</option>
+              <option>Mon 16 Nov — Afternoon (14:00–17:00)</option>
+              <option>Tue 17 Nov — Morning (09:30–12:30)</option>
+              <option>Tue 17 Nov — Afternoon (14:00–17:00)</option>
+              <option>Wed 18 Nov — Morning (09:30–12:30)</option>
+              <option>Wed 18 Nov — Afternoon (14:00–17:00)</option>
+              <option>Any time — we'll find one</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-gold submit">Book your AIFE demo</button>
+          <div class="privacy">We only use these details to confirm your slot. No mailing lists, no resharing.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="word">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>ARABALA</span>
+    </div>
+    <div class="co">
+      <strong>Xin Jin Yi Pte. Ltd.</strong> · Singapore
+    </div>
+    <div class="links">
+      <a href="https://arabala.com">arabala.com</a>
+      <a href="#">Privacy</a>
+      <a href="#book">Contact</a>
+    </div>
+    <div class="copy">© 2026 Xin Jin Yi Pte. Ltd. All rights reserved. Arabala is a registered trade mark.</div>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
